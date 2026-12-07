@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using System.Security.Cryptography.X509Certificates;
-namespace mrp.Server;
+namespace mrp.Backend.Server;
 public class HttpRestServerEventArgs: EventArgs
 {
     public HttpListenerContext Context { get; }

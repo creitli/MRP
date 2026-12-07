@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace mrp.Server;
+namespace mrp.Backend.Server;
 public sealed class HttpRestServer: IDisposable
 {
     private readonly HttpListener _listener;
