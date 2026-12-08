@@ -10,7 +10,7 @@
 #
 # Hinter jedem Request steht der erwartete Statuscode.
 
-BASE="http://localhost:12000/api"
+BASE="http://localhost:8080/api"
 JSON="Content-Type: application/json"
 
 section() { echo; echo "=================== $1 ==================="; }
@@ -22,6 +22,8 @@ section "0. Server-Grundlagen"
 step "Unbekannter Pfad                          → erwartet 404"
 curl -i "$BASE/gibtsnicht"
 
+step "Ungültiges JSON im Body                   → erwartet 400"
+curl -i -X POST "$BASE/users/register" -H "$JSON" -d '{kaputt'
 
 # ---------------------------------------------------------------
 section "1. Registrierung"

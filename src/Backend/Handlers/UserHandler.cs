@@ -8,28 +8,25 @@ public class UserHandler : Handler
     public UserHandler(UserService userService): base(userService){}
     protected override bool HandleRequest(HttpRestServerEventArgs e, string[] splittedPath)
     {
-        if(splittedPath[1] != "users") return false;
-        string userName;
-        string password;
+        if(splittedPath.Length != 3 || e.Method != HttpMethod.Post || splittedPath[1] !="users") return false;
+
+        string userName = e.Content?["username"]?.GetValue<String>() ?? string.Empty;
+        string password = e.Content?["password"]?.GetValue<String>() ?? string.Empty;
+        
+
         switch(splittedPath[2])
         {
             case "register":
-                //read json body
-                userName = e.Content?["username"]?.GetValue<String>() ?? string.Empty;
-                password = e.Content?["password"]?.GetValue<String>() ?? string.Empty;
-                //send it to userService
                 _userService.RegisterUser(userName, password);
                 Console.Write("user registered");
-                e.Respond(201, new(){["body"] = "Registration successful"});
+                e.Respond(201, new(){["message"] = "Registration successful"});
                 return true;
             case "login":
-                userName = e.Content?["username"]?.GetValue<String>() ?? string.Empty;
-                password = e.Content?["password"]?.GetValue<String>() ?? string.Empty;
-                string token =_userService.LoginUser(userName, password);
-                e.Respond(201, new(){["token"] = token});
+                string? token =_userService.LoginUser(userName, password);
+                e.Respond(200, new(){["token"] = token});
                 return true;
+            default:
+                return false;
         }
-
-        return true;
     }
 }

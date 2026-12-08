@@ -1,6 +1,5 @@
 namespace mrp.Backend.Handlers;
 
-using System.ComponentModel.DataAnnotations;
 using mrp.Backend.Exceptions;
 using mrp.Backend.Server;
 using mrp.Backend.Services;
@@ -17,14 +16,14 @@ public abstract class Handler : IHandler
         string[] splittedPath = e.Path.Trim('/').Split('/');
         if (splittedPath[0] != "api")
         {
-            e.Respond(400, new(){["error"] = "invalid Path"});
+            e.Respond(404, new(){["error"] = "invalid Path"});
             return true;
         }
         try
         {
             return HandleRequest(e, splittedPath);
         }
-        catch(Exceptions.ValidationException exp)
+        catch(ValidationException exp)
         {
              e.Respond(400, new(){["error"] = exp.Message});
              return true;
