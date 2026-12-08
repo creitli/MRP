@@ -27,12 +27,12 @@ public class UserRepository : IUserRepository
         using var reader = cmd.ExecuteReader();
         return reader.Read() ? MapUser(reader) : null;
     }
-    public int CreateUser(string username, string passwordHash)
+    public void CreateUser(string username, string passwordHash)
     {
         using var cmd = _db.CreateCommand("INSERT INTO users (user_name, password_hash) VALUES (@username, @passwordHash) RETURNING user_id");
         cmd.Parameters.AddWithValue("username", username);
         cmd.Parameters.AddWithValue("passwordHash", passwordHash);
-        return (int)cmd.ExecuteScalar();
+        cmd.ExecuteNonQuery();
     }
     public void SetToken(int userId, string? token)
     {

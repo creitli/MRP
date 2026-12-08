@@ -12,7 +12,7 @@ public class UserService
     }
     private readonly IUserRepository _userRepository;
     
-    public int RegisterUser(string userName, string password)
+    public void RegisterUser(string userName, string password)
     {
         //Eingabevalidierung:
         if (string.IsNullOrWhiteSpace(userName) || string.IsNullOrWhiteSpace(password))
@@ -23,13 +23,12 @@ public class UserService
         if(_userRepository.GetByUserName(userName) != null)
         {
             Console.WriteLine("User already exists");
-            //muss noch implementiert werden
             throw new ConflictException("User already exists");
         }
         else
         {
             string passwordHash = PwHasher.CreateHash(password);
-            return _userRepository.CreateUser(userName, passwordHash);
+            _userRepository.CreateUser(userName, passwordHash);
         }
     }
     public string? LoginUser(string userName, string password)
