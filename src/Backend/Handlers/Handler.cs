@@ -3,7 +3,6 @@ namespace mrp.Backend.Handlers;
 using mrp.Backend.Exceptions;
 using mrp.Backend.Server;
 using mrp.Backend.Services;
-
 public abstract class Handler : IHandler
 {
     protected UserService _userService;
@@ -37,6 +36,16 @@ public abstract class Handler : IHandler
         catch(ConflictException exp)
         {
             e.Respond(409, new(){["error"] = exp.Message});
+            return true;
+        }
+        catch(ForbiddenException exp)
+        {
+            e.Respond(403, new(){["error"]= exp.Message});
+            return true;
+        }
+        catch(NotFoundException exp)
+        {
+            e.Respond(404, new(){["error"]= exp.Message});
             return true;
         }
         

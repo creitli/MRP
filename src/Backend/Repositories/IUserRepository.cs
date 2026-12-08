@@ -1,5 +1,7 @@
-using mrp.Backend.Models;
 namespace mrp.Backend.Repositories;
+
+using mrp.Backend.Models;
+
 public interface IUserRepository
 {
     User? GetByUserName(string username);
