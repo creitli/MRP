@@ -57,7 +57,7 @@ public class MediaRepository: IMediaRepository
     }
     public List<MediaEntry> GetAll()
     {
-        using var cmd = new NpgsqlCommand(SelectTemplate + "GROUP BY e.entry_id ORDER BY e.entry_id");
+        using var cmd = _db.CreateCommand(SelectTemplate + "GROUP BY e.entry_id ORDER BY e.entry_id");
         using var reader = cmd.ExecuteReader();
         var entries = new List<MediaEntry>();
         while(reader.Read())

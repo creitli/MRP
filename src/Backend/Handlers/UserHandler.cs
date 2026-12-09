@@ -1,7 +1,8 @@
-using mrp.Backend.Server;
-using mrp.Backend.Services;
 
 namespace mrp.Backend.Handlers;
+
+using mrp.Backend.Server;
+using mrp.Backend.Services;
 
 public class UserHandler : Handler
 {

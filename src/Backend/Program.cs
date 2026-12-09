@@ -11,12 +11,15 @@ NpgsqlDataSource db = NpgsqlDataSource.Create(_connectionString);
 
 //Repo initialisieren --> Service auf dem Repo initialisieren
 var userRepository = new UserRepository(db);
+var mediaRepository = new MediaRepository(db);
 var userService = new UserService(userRepository);
+var mediaService = new MediaService(mediaRepository);
 
 //Handler auf Service initialisieren
 List<IHandler> handlers =
 [
     new UserHandler(userService),
+    new MediaHandler(mediaService, userService)
 ] ;
 
 //create server + add Eventlisteners
