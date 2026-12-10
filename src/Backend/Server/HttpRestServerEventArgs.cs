@@ -56,8 +56,8 @@ public class HttpRestServerEventArgs: EventArgs
     {
         HttpListenerResponse response = Context.Response;
         response.StatusCode = statusCode;
+        HttpRestServer.AddCorsHeaders(response);
         string responseString = content?.ToString() ?? string.Empty;
-
         byte[] buffer = Encoding.UTF8.GetBytes(responseString);
         response.ContentLength64 = buffer.Length;
         response.ContentType = "application/json";
